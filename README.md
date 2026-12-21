@@ -21,5 +21,5 @@ From the repository root with Node 24 and Python 3.12, run `npm test` (no instal
 ## Integration examples and static docs
 
 - [FastMCP, Mastra, and Google ADK callback examples](examples/README.md): local fixture demos; no paid or live provider action.
-- [Static documentation and local validator](docs/index.html): ready for GitHub Pages from `main` and `/docs`; browser-only, no requests or payments.
+- [Open the live browser validator](https://jaiku2026.github.io/AgentProof-Validator/): English/Russian, no account, uploads or payments. [Custom discovery metadata](https://jaiku2026.github.io/AgentProof-Validator/discovery.json) separates the local validator from the related read-only service.
 - [Machine-readable local manifest](docs/agentproof-validator.manifest.json): a draft discovery document with a local MCP entrypoint. This is not a public MCP Registry entry or an online tool endpoint.

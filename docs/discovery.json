@@ -1,0 +1,71 @@
+{
+  "documentType": "agentproof-validator-discovery",
+  "documentVersion": "1.0",
+  "standardRegistryRecord": false,
+  "name": "AgentProof Validator",
+  "website": "https://jaiku2026.github.io/AgentProof-Validator/",
+  "description": "Validate AgentProof buyer requirement JSON against the draft v0.1.0 schema in your browser. English and Russian. No uploads, telemetry or payments.",
+  "scope": "Local validation of draft buyer requirement contract JSON, structure only",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "browser": {
+    "networkRequestsFromValidator": false,
+    "uploads": false,
+    "telemetry": false,
+    "payments": false
+  },
+  "resources": {
+    "draftJsonSchema": "https://jaiku2026.github.io/AgentProof-Validator/buyer-contract.schema.json",
+    "sampleJson": "https://jaiku2026.github.io/AgentProof-Validator/example.json",
+    "localToolManifest": "https://jaiku2026.github.io/AgentProof-Validator/agentproof-validator.manifest.json",
+    "source": "https://github.com/Jaiku2026/AgentProof-Validator",
+    "examples": "https://github.com/Jaiku2026/AgentProof-Validator/tree/531d9e65e3cb168813199e49070a176d4be978eb/examples"
+  },
+  "distribution": {
+    "javascript": {
+      "entrypoint": "https://github.com/Jaiku2026/AgentProof-Validator/blob/531d9e65e3cb168813199e49070a176d4be978eb/validator.mjs",
+      "registryPublication": "not-announced"
+    },
+    "python": {
+      "entrypoint": "https://github.com/Jaiku2026/AgentProof-Validator/blob/531d9e65e3cb168813199e49070a176d4be978eb/validator.py",
+      "registryPublication": "not-announced"
+    },
+    "localMcp": {
+      "transport": "stdio",
+      "tool": "validate_buyer_contract",
+      "configuration": "https://github.com/Jaiku2026/AgentProof-Validator/blob/531d9e65e3cb168813199e49070a176d4be978eb/mcp.example.json",
+      "remoteEndpoint": null
+    }
+  },
+  "sdkExamples": [
+    {
+      "sdk": "FastMCP",
+      "version": "3.4.16",
+      "status": "local in-memory SDK example",
+      "source": "https://github.com/Jaiku2026/AgentProof-Validator/blob/531d9e65e3cb168813199e49070a176d4be978eb/examples/fastmcp_demo.py"
+    },
+    {
+      "sdk": "Mastra",
+      "version": "1.91.0",
+      "status": "local direct SDK tool example",
+      "source": "https://github.com/Jaiku2026/AgentProof-Validator/blob/531d9e65e3cb168813199e49070a176d4be978eb/examples/mastra_demo.mjs"
+    },
+    {
+      "sdk": "Google ADK",
+      "status": "Python callback example; ADK runtime not exercised",
+      "source": "https://github.com/Jaiku2026/AgentProof-Validator/blob/531d9e65e3cb168813199e49070a176d4be978eb/examples/adk_callback_demo.py"
+    }
+  ],
+  "relatedPublicService": {
+    "name": "AgentProof read-only pilot",
+    "isValidatorEndpoint": false,
+    "access": "read-only",
+    "openApi": "https://agentproof-af001.velvetypier4.chatgpt.site/openapi.json",
+    "mcp": "https://agentproof-af001.velvetypier4.chatgpt.site/api/v1/mcp",
+    "status": "https://agentproof-af001.velvetypier4.chatgpt.site/api/v1/status.json",
+    "payments": false,
+    "execution": false
+  }
+}
