@@ -1,0 +1,21 @@
+{
+  "name": "agentproof-buyer-contract-validator",
+  "version": "0.2.0",
+  "description": "Offline validation of AgentProof draft buyer requirement JSON",
+  "private": true,
+  "type": "module",
+  "exports": "./validator.mjs",
+  "scripts": {
+    "test": "node parity.mjs --mcp"
+  },
+  "files": [
+    "validator.mjs",
+    "cli.mjs",
+    "AgentProof-Validator-EN-RU.html",
+    "buyer-contract.schema.json",
+    "example.json",
+    "mcp.example.json",
+    "agentproof-validator.manifest.json",
+    "README.md"
+  ]
+}
