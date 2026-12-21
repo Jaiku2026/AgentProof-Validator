@@ -1,0 +1,133 @@
+{
+  "contract": {
+    "version": "0.1.0",
+    "operation": "get_quote",
+    "format": "json",
+    "rules": [
+      {
+        "path": "/currency",
+        "op": "equals",
+        "value": "EUR"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "valid0",
+      "raw": {
+        "currency": "EUR",
+        "amount": 0
+      },
+      "expected": "match",
+      "kind": "result"
+    },
+    {
+      "id": "valid1",
+      "raw": {
+        "currency": "EUR",
+        "amount": 1
+      },
+      "expected": "match",
+      "kind": "result"
+    },
+    {
+      "id": "valid250",
+      "raw": {
+        "currency": "EUR",
+        "amount": 250
+      },
+      "expected": "match",
+      "kind": "result"
+    },
+    {
+      "id": "validmax",
+      "raw": {
+        "currency": "EUR",
+        "amount": 999999
+      },
+      "expected": "match",
+      "kind": "result"
+    },
+    {
+      "id": "shape1",
+      "raw": {
+        "currency": "EUR",
+        "amount": "250"
+      },
+      "expected": "native_error",
+      "kind": "result"
+    },
+    {
+      "id": "shape2",
+      "raw": {
+        "currency": 9,
+        "amount": 250
+      },
+      "expected": "native_error",
+      "kind": "result"
+    },
+    {
+      "id": "shape3",
+      "raw": {
+        "currency": "EUR"
+      },
+      "expected": "native_error",
+      "kind": "result"
+    },
+    {
+      "id": "shape4",
+      "raw": {
+        "currency": "EUR",
+        "amount": -1
+      },
+      "expected": "native_error",
+      "kind": "result"
+    },
+    {
+      "id": "wrong1",
+      "raw": {
+        "currency": "PLN",
+        "amount": 250
+      },
+      "expected": "buyer_mismatch",
+      "kind": "result"
+    },
+    {
+      "id": "wrong2",
+      "raw": {
+        "currency": "USD",
+        "amount": 250
+      },
+      "expected": "buyer_mismatch",
+      "kind": "result"
+    },
+    {
+      "id": "wrong3",
+      "raw": {
+        "currency": "eur",
+        "amount": 250
+      },
+      "expected": "buyer_mismatch",
+      "kind": "result"
+    },
+    {
+      "id": "wrong4",
+      "raw": {
+        "currency": "EUR ",
+        "amount": 250
+      },
+      "expected": "buyer_mismatch",
+      "kind": "result"
+    },
+    {
+      "id": "provider_error",
+      "kind": "provider_error",
+      "expected": "provider_error"
+    },
+    {
+      "id": "clarification",
+      "kind": "clarification",
+      "expected": "clarification"
+    }
+  ]
+}

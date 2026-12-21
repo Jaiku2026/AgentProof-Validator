@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "operation": "read",
+  "format": "json",
+  "rules": [
+    {
+      "path": "/data",
+      "op": "type",
+      "value": "object"
+    }
+  ]
+}

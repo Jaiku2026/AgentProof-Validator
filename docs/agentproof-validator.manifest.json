@@ -1,0 +1,73 @@
+{
+  "manifestVersion": "0.1",
+  "id": "agentproof-contract-validator",
+  "status": "draft-local-only",
+  "protocols": [
+    "MCP stdio",
+    "JSON Schema 2020-12"
+  ],
+  "entrypoints": {
+    "javascript": "validator.mjs",
+    "cli": "node cli.mjs validate",
+    "python": "python3 validator.py -",
+    "mcp": "node cli.mjs --mcp",
+    "web": "AgentProof-Validator-EN-RU.html"
+  },
+  "tool": {
+    "name": "validate_buyer_contract",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "contract_json": {
+          "type": "string",
+          "description": "UTF-8 JSON text. Maximum size: 131072 bytes."
+        }
+      },
+      "required": [
+        "contract_json"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "keyword": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "keyword"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "valid",
+        "errors"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "network": false,
+  "telemetry": false,
+  "charges": false,
+  "capabilities": [
+    "draft contract structure only"
+  ]
+}

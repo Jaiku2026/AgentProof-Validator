@@ -17,3 +17,9 @@ Possible future flow: local draft checks never leave device; an explicit separat
 ## Reproduce the comparison
 
 From the repository root with Node 24 and Python 3.12, run `npm test` (no install required). This compares the browser-page script with a local test DOM, the JavaScript library and CLI, the Python CLI, and an actual MCP stdio process. Tests use synthetic inputs only. This GitHub publication does not install anything, expose any payment endpoint, or grant an open-source license. npm and PyPI packages are not published.
+
+## Integration examples and static docs
+
+- [FastMCP, Mastra, and Google ADK callback examples](examples/README.md): local fixture demos; no paid or live provider action.
+- [Static documentation and local validator](docs/index.html): ready for GitHub Pages from `main` and `/docs`; browser-only, no requests or payments.
+- [Machine-readable local manifest](docs/agentproof-validator.manifest.json): a draft discovery document with a local MCP entrypoint. This is not a public MCP Registry entry or an online tool endpoint.
